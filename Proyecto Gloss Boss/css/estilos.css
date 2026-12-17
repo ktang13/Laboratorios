@@ -1,45 +1,219 @@
-/* Estilos */
-:root { --rojo:#d10f1a; --rojo-hover:#f01723; --negro:#0b0b0c; --gris:#1a1a1c; --borde:#2e2e32; }
+/* ===== Estilos generales ===== */
+body {
+  background-color: #0b0b0c;
+  color: #f2f2f2;
+}
 
-body { background:var(--negro); color:#f2f2f2; }
+/* ===== Encabezado ===== */
+header {
+  background-color: #000;
+  border-bottom: 3px solid #d10f1a;
+  text-align: center;
+  padding: 15px;
+}
 
-/* Encabezado y menú */
-header { background:#000; border-bottom:3px solid var(--rojo); text-align:center; padding:1rem 1rem 1.2rem; }
-header img { height:70px; }
-.title { margin:.3rem 0; }
-h1.title { font-weight:700; text-transform:uppercase; }
-h2.title { font-size:1.2rem; color:#a9acb2; }
-.nav-list { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin:1rem 0 0; padding:0; }
-.menu-item a { display:block; padding:.6rem 1.3rem; background:var(--rojo); color:#fff; border-radius:8px; text-decoration:none; font-weight:600; }
-.menu-item a:hover { background:var(--rojo-hover); }
-.menu-item a.activo { outline:2px solid #fff; }
+header img {
+  height: 70px;
+}
 
-/* Portada */
-.portada { min-height:55vh; display:flex; align-items:center; border-radius:16px; margin:1.5rem 0; padding:2rem;
-  background:linear-gradient(90deg, rgba(0,0,0,.9) 30%, rgba(0,0,0,.35)), url('../img/mazda-1.jpg') center 35%/cover; }
-.rojo { color:var(--rojo); }
+.title {
+  margin: 5px 0;
+}
 
-/* Tarjetas y secciones */
-.card { background:var(--gris); border:1px solid var(--borde); border-radius:16px; }
-.card-img-top { height:210px; object-fit:cover; border-radius:16px 16px 0 0; }
-.titulo-seccion { border-left:4px solid var(--rojo); padding-left:.7rem; text-transform:uppercase; }
+h1.title {
+  text-transform: uppercase;
+  font-weight: bold;
+}
 
-/* Botones */
-.btn-gb { background:var(--rojo); color:#fff; border:0; font-weight:600; }
-.btn-gb:hover { background:var(--rojo-hover); color:#fff; }
-.btn-claro { background:#e9e9ec; color:#111; border:0; font-weight:700; }
-.btn-claro:hover { background:#fff; color:#000; }
+h2.title {
+  font-size: 1.2rem;
+  color: #a9acb2;
+}
 
-/* Formularios */
-legend { font-size:1.2rem; }
-.form-text { color:#a9acb2; }
+/* ===== Menu de navegacion ===== */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  margin: 15px 0 0 0;
+}
 
-/* Tabla del módulo de clientes */
-.table-gb thead th { background:#0a2f3a; color:#fff; padding:.8rem; }
-.table-gb td { padding:.8rem; vertical-align:middle; }
-.table-responsive { border-radius:12px; overflow:hidden; }
+.menu-item a {
+  display: block;
+  padding: 10px 20px;
+  background-color: #d10f1a;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
 
-/* Video, object-fit: contain*/ 
-#video-section video { max-width:320px; width:100%;  aspect-ratio: 1 / 1; object-fit: cover; border-radius:12px; border:3px solid var(--rojo); }
+.menu-item a:hover {
+  background-color: #f01723;
+}
 
-footer { border-top:1px solid var(--borde); text-align:center; padding:1.2rem; color:#a9acb2; margin-top:2rem; }
+.menu-item a.activo {
+  outline: 2px solid #fff;
+}
+
+/* ===== Portada de inicio ===== */
+.portada {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  border-radius: 16px;
+  margin: 25px 0;
+  padding: 30px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.35)),
+              url('../img/mazda-1.jpg') center 35% / cover;
+}
+
+.rojo {
+  color: #d10f1a;
+}
+
+/* ===== Tarjetas ===== */
+.card {
+  background-color: #1a1a1c;
+  border: 1px solid #2e2e32;
+  border-radius: 16px;
+}
+
+.card-img-top {
+  height: 210px;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+}
+
+.titulo-seccion {
+  border-left: 4px solid #d10f1a;
+  padding-left: 10px;
+  text-transform: uppercase;
+}
+
+/* ===== Botones ===== */
+.btn-rojo {
+  background-color: #d10f1a;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-rojo:hover {
+  background-color: #f01723;
+  color: #fff;
+}
+
+.btn-claro {
+  background-color: #e9e9ec;
+  color: #111;
+  border: none;
+  font-weight: bold;
+}
+
+.btn-claro:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* ===== Formularios ===== */
+legend {
+  font-size: 1.2rem;
+}
+
+/* ===== Tabla de clientes ===== */
+.tabla-gb thead th {
+  background-color: #0a2f3a;
+  color: #fff;
+  padding: 12px;
+}
+
+.tabla-gb td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.table-responsive {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ===== Video ===== */
+#video-section video {
+  max-width: 320px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid #d10f1a;
+}
+
+/* ===== Calendario de reserva ===== */
+.calendario th,
+.calendario td {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.boton-espacio {
+  min-width: 90px;
+  font-weight: 600;
+}
+
+.libre {
+  border: 1px solid #198754;
+  color: #75d19c;
+  background-color: transparent;
+}
+
+.libre:hover {
+  background-color: #198754;
+  color: #fff;
+}
+
+.ocupado {
+  background-color: #3a1114;
+  color: #ff8a8f;
+  border: 1px solid #5a1115;
+}
+
+.elegido {
+  background-color: #d10f1a;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+/* ===== Pie de pagina ===== */
+footer {
+  border-top: 1px solid #2e2e32;
+  text-align: center;
+  padding: 20px;
+  color: #a9acb2;
+  margin-top: 30px;
+}
+
+/* ---------- Inicio de sesion ---------- */
+
+.login-card {
+  max-width: 450px;
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.login-card h2 {
+  font-weight: bold;
+}
+
+.login-card .form-control {
+  padding: 12px;
+}
+
+.login-card .btn {
+  padding: 10px;
+  font-weight: bold;
+}

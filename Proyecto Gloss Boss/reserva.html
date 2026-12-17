@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva | Gloss Boss Auto Detailing</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <!-- encabezado de la pagina -->
+  <header>
+
+    <a href="index.html">
+      <img src="img/logo.png" alt="Gloss Boss Auto Detailing">
+    </a>
+
+    <h1 id="main-title" class="title animate__animated animate__fadeInDown">
+      Gloss Boss
+    </h1>
+
+    <h2 class="title">Auto Detailing</h2>
+
+    <!-- menu -->
+    <nav class="nav-menu">
+      <ul class="nav-list">
+
+        <li class="menu-item">
+          <a href="index.html">Inicio</a>
+        </li>
+
+        <li class="menu-item">
+          <a href="servicios.html">Servicios</a>
+        </li>
+
+        <li class="menu-item">
+          <a href="registro.html">Mi cuenta</a>
+        </li>
+
+        <li class="menu-item">
+          <a href="reserva.html" class="activo">Reserva</a>
+        </li>
+
+      </ul>
+    </nav>
+
+  </header>
+
+  <!-- aviso para usuarios sin sesion -->
+  <section class="container my-4 d-none" id="sinSesion">
+
+    <div class="card p-4 text-center">
+
+      <h2 class="titulo-seccion">
+        Iniciar sesión
+      </h2>
+
+      <p>
+        Debe iniciar sesión como cliente para realizar una reserva.
+      </p>
+
+      <div>
+        <a href="registro.html" class="btn btn-rojo">
+          Ir a Mi cuenta
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- contenido principal -->
+  <main class="container d-none" id="contenidoReserva">
+
+    <!-- calendario de disponibilidad -->
+    <section class="my-4">
+
+      <h2 class="titulo-seccion">
+        Calendario de disponibilidad
+      </h2>
+
+      <p class="text-secondary">
+        Elija un espacio libre.
+        Los espacios ocupados no se pueden reservar.
+      </p>
+
+      <div class="card p-3">
+
+        <div class="table-responsive">
+
+          <table class="table align-middle mb-0 calendario"
+            id="calendario">
+          </table>
+
+        </div>
+
+        <p class="mb-0 mt-3">
+          Espacio seleccionado:
+          <strong id="seleccion" class="rojo">
+            Ninguno
+          </strong>
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- formulario de reserva -->
+    <section class="card p-4 mb-4">
+
+      <h2 class="titulo-seccion mb-3">
+        Datos de la reserva
+      </h2>
+
+      <form id="formReserva">
+
+        <div class="row g-3">
+
+          <!-- cliente conectado -->
+          <div class="col-md-6">
+
+            <label class="form-label" for="nombreCliente">
+              Cliente:
+            </label>
+
+            <input class="form-control" type="text"
+              id="nombreCliente" readonly>
+
+          </div>
+
+          <!-- correo del cliente conectado -->
+          <div class="col-md-6">
+
+            <label class="form-label" for="correoCliente">
+              Correo electrónico:
+            </label>
+
+            <input class="form-control" type="email"
+              id="correoCliente" readonly>
+
+          </div>
+
+          <!-- vehiculos registrados -->
+          <div class="col-12">
+
+            <label class="form-label" for="vehiculo">
+              Vehículo:
+            </label>
+
+            <select class="form-select" id="vehiculo" required>
+
+              <option value="" selected disabled>
+                Seleccione un vehículo
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- aviso si no tiene vehiculos -->
+          <div class="col-12 d-none" id="sinVehiculos">
+
+            <div class="alert alert-warning mb-0">
+
+              No tiene vehículos registrados.
+
+              <a href="registro.html" class="alert-link">
+                Registrar vehículo
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- servicios -->
+          <div class="col-md-8">
+
+            <label class="form-label" for="servicio">
+              Servicio:
+            </label>
+
+            <select class="form-select" id="servicio" required>
+
+              <option value="" selected disabled>
+                Seleccione un servicio
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- precio del servicio -->
+          <div class="col-md-4">
+
+            <label class="form-label" for="precio">
+              Precio del servicio:
+            </label>
+
+            <input class="form-control" type="text"
+              id="precio" value="₡0" readonly>
+
+          </div>
+
+          <!-- aviso de seleccion -->
+          <div class="col-12">
+
+            <div id="aviso" class="alert alert-warning mb-0 d-none">
+
+              Seleccione un espacio libre en el calendario.
+
+            </div>
+
+          </div>
+
+          <!-- botones -->
+          <div class="col-12 d-flex justify-content-end gap-2">
+
+            <button class="btn btn-rojo" type="submit"
+              id="btnReservar" disabled>
+              Reservar
+            </button>
+
+            <button class="btn btn-claro" type="reset">
+              Cancelar
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+      <!-- mensajes de exito o error -->
+      <div id="mensaje" class="d-none mt-3 mb-0"></div>
+
+    </section>
+
+  </main>
+
+  <!-- pie de pagina -->
+  <footer>
+    <p>&copy; 2026 Gloss Boss Auto Detailing</p>
+  </footer>
+
+  <!-- archivos JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/reserva.js"></script>
+
+</body>
+</html>
+
