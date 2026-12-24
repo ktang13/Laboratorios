@@ -1,147 +1,99 @@
-import { useEffect, useState } from "react";
 import {
-  obtenerEstudiantes,
-  guardarEstudiante,
-  eliminarEstudiante,
-} from "./estudianteService";
-import FormularioEstudiante from "./componentes/estudiantes/FormEstudiante";
-import BuscadorEstudiante from "./componentes/estudiantes/BuscarEstudiante";
-import TablaEstudiante from "./componentes/estudiantes/TablaEstudiante";
+  BrowserRouter,
+  NavLink,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
-const initialForm = {
-  id: "",
-  nombre: "",
-  apellido: "",
-  correo: "",
-  carrera: "",
-  fecha_nacimiento: "",
-};
+import { EstudiantesPage } from "./pages/EstudiantesPage";
+import { CursosPage } from "./pages/CursosPage";
+import { EstudiantesProvider } from "./context/EstudiantesContext";
 
 function App() {
-  const [form, setForm] = useState(initialForm);
-  const [students, setStudents] = useState([]);
-  const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const loadStudents = async (searchText = "") => {
-    try {
-      setLoading(true);
-      const data = await obtenerEstudiantes(searchText);
-      setStudents(data);
-    } catch (error) {
-      console.error(error);
-      alert(error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadStudents();
-  }, []);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      if (
-        !form.nombre.trim() ||
-        !form.apellido.trim() ||
-        !form.correo.trim() ||
-        !form.carrera.trim() ||
-        !form.fecha_nacimiento.trim()
-      ) {
-        alert("Debe completar nombre, apellido, correo, carrera y fecha de nacimiento");
-        return;
-      }
-
-      await guardarEstudiante(form);
-      setForm(initialForm);
-      await loadStudents(search);
-    } catch (error) {
-      console.error(error);
-      alert(error.message);
-    }
-  };
-
-  const handleEdit = (student) => {
-    setForm({
-      id: student.id || "",
-      nombre: student.nombre || "",
-      apellido: student.apellido || "",
-      correo: student.correo || "",
-      carrera: student.carrera || "",
-      fecha_nacimiento: student.fecha_nacimiento || "",
-    });
-  };
-
-  const handleDelete = async (id) => {
-    const ok = confirm("¿Desea eliminar este estudiante?");
-    if (!ok) return;
-
-    try {
-      await eliminarEstudiante(id);
-      await loadStudents(search);
-    } catch (error) {
-      console.error(error);
-      alert(error.message);
-    }
-  };
-
-  const handleCancel = () => {
-    setForm(initialForm);
-  };
-
-  const handleSearch = async () => {
-    await loadStudents(search);
-  };
-
-  const handleClearSearch = async () => {
-    setSearch("");
-    await loadStudents("");
-  };
-
   return (
-    <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "20px" }}>
-      <h1>Laboratorio 8 - React LMS</h1>
-      <p>Introducción a React con separación de responsabilidades.</p>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <EstudiantesProvider>
 
-      <hr />
+        <div className="container">
 
-      <FormularioEstudiante
-        form={form}
-        onChange={handleChange}
-        onSubmit={handleSubmit}
-        onCancel={handleCancel}
-      />
+          <header className="header">
+            <div>II-51 Programación Internet</div>
 
-      <hr />
+            <h1 className="header-title">
+              Laboratorio 08 - Arquitectura en React
+            </h1>
 
-      <BuscadorEstudiante
-        search={search}
-        onSearchChange={setSearch}
-        onSearch={handleSearch}
-        onClearSearch={handleClearSearch}
-      />
+            <p className="header-subtitle">
+              Router + Context + Componentes + Supabase
+            </p>
+          </header>
 
-      {loading ? (
-        <p>Cargando estudiantes...</p>
-      ) : (
-        <TablaEstudiante
-          students={students}
-          handleEdit={handleEdit}
-          handleDelete={handleDelete}
-        />
-      )}
-    </div>
+          <nav className="card controls">
+
+            <NavLink
+              to="/estudiantes"
+              end
+              className={({ isActive }) =>
+                isActive ? "btn btn-primary" : "btn btn-secondary"
+              }
+              style={{ textDecoration: "none" }}
+            >
+              Lista de estudiantes
+            </NavLink>
+
+            <NavLink
+              to="/estudiantes/nuevo"
+              className={({ isActive }) =>
+                isActive ? "btn btn-primary" : "btn btn-secondary"
+              }
+              style={{ textDecoration: "none" }}
+            >
+              Nuevo estudiante
+            </NavLink>
+
+            <NavLink
+              to="/cursos"
+              className={({ isActive }) =>
+                isActive ? "btn btn-primary" : "btn btn-secondary"
+              }
+              style={{ textDecoration: "none" }}
+            >
+              Lista de cursos
+            </NavLink>
+
+          </nav>
+
+          <main className="card">
+            <Routes>
+
+              <Route
+                path="/"
+                element={<Navigate to="/estudiantes" replace />}
+              />
+
+              <Route
+                path="/estudiantes"
+                element={<EstudiantesPage />}
+              />
+
+              <Route
+                path="/estudiantes/nuevo"
+                element={<EstudiantesPage />}
+              />
+
+              <Route
+                path="/cursos"
+                element={<CursosPage />}
+              />
+
+            </Routes>
+          </main>
+
+        </div>
+
+      </EstudiantesProvider>
+    </BrowserRouter>
   );
 }
 

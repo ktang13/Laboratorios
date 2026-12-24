@@ -2,11 +2,9 @@ function TablaEstudiante({ students, handleEdit, handleDelete }) {
   return (
     <div>
       <h2>Estudiantes</h2>
-       <table
-          border="1"
-          cellPadding="8"
-          style={{ width: "100%", borderCollapse: "collapse" }}
-        >
+
+      <div className="table-wrap">
+        <table>
           <thead>
             <tr>
               <th>Nombre</th>
@@ -17,10 +15,13 @@ function TablaEstudiante({ students, handleEdit, handleDelete }) {
               <th>Acciones</th>
             </tr>
           </thead>
+
           <tbody>
             {students.length === 0 ? (
               <tr>
-                <td colSpan="6">No hay estudiantes registrados</td>
+                <td colSpan="6">
+                  No hay estudiantes registrados
+                </td>
               </tr>
             ) : (
               students.map((student) => (
@@ -30,11 +31,23 @@ function TablaEstudiante({ students, handleEdit, handleDelete }) {
                   <td>{student.correo}</td>
                   <td>{student.carrera}</td>
                   <td>{student.fecha_nacimiento}</td>
+
                   <td>
-                    <button type="button" className=" btn-primary" onClick={() => handleEdit(student)}>
+                    <button
+                      type="button"
+                      className="btnActualizar"
+                      onClick={() => handleEdit(student)}
+                    >
                       Editar
-                    </button>{" "}
-                    <button type="button" className=" btn-danger" onClick={() => handleDelete(student.id)}>
+                    </button>
+
+                    {" "}
+
+                    <button
+                      type="button"
+                      className="btnEliminar"
+                      onClick={() => handleDelete(student.id)}
+                    >
                       Eliminar
                     </button>
                   </td>
@@ -43,6 +56,7 @@ function TablaEstudiante({ students, handleEdit, handleDelete }) {
             )}
           </tbody>
         </table>
+      </div>
     </div>
   );
 }

@@ -1,13 +1,13 @@
-function BuscadorEstudiante({
+function BuscarEstudiante({
   search = "",
-  onSearchChange,
-  onSearch,
-  onClearSearch,
+  setSearch,
+  handleSearch,
+  handleClearSearch,
 }) {
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      onSearch();
+      handleSearch();
     }
   };
 
@@ -20,16 +20,21 @@ function BuscadorEstudiante({
           type="text"
           placeholder="Buscar por nombre o apellido"
           value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(e) => setSearch(e.target.value)}
           onKeyDown={handleKeyDown}
         />
 
-        <button type="button" onClick={onSearch} className="btn btn-primary">
-          Buscar
-        </button>
         <button
           type="button"
-          onClick={onClearSearch}
+          onClick={handleSearch}
+          className="btn btn-primary"
+        >
+          Buscar
+        </button>
+
+        <button
+          type="button"
+          onClick={handleClearSearch}
           className="btn btn-secondary"
         >
           Limpiar
@@ -39,4 +44,4 @@ function BuscadorEstudiante({
   );
 }
 
-export default BuscadorEstudiante;
+export default BuscarEstudiante;

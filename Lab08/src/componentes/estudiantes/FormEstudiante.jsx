@@ -1,23 +1,32 @@
-function FormularioEstudiante({
+function FormEstudiante({
   form,
-  onChange,
-  onSubmit,
-  onCancel,
+  setForm,
+  handleSubmit,
+  handleCancel,
 }) {
   const isEditing = Boolean(form.id);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   return (
     <div>
       <h2>{isEditing ? "Editar estudiante" : "Agregar estudiante"}</h2>
 
-      <form onSubmit={onSubmit}>
+      <form onSubmit={handleSubmit}>
         <div style={{ display: "grid", gap: "10px", marginBottom: "20px" }}>
           <input
             type="text"
             name="nombre"
             placeholder="Nombre"
             value={form.nombre}
-            onChange={onChange}
+            onChange={handleChange}
           />
 
           <input
@@ -25,7 +34,7 @@ function FormularioEstudiante({
             name="apellido"
             placeholder="Apellido"
             value={form.apellido}
-            onChange={onChange}
+            onChange={handleChange}
           />
 
           <input
@@ -33,7 +42,7 @@ function FormularioEstudiante({
             name="correo"
             placeholder="Correo"
             value={form.correo}
-            onChange={onChange}
+            onChange={handleChange}
           />
 
           <input
@@ -41,14 +50,14 @@ function FormularioEstudiante({
             name="carrera"
             placeholder="Carrera"
             value={form.carrera}
-            onChange={onChange}
+            onChange={handleChange}
           />
 
           <input
             type="date"
             name="fecha_nacimiento"
             value={form.fecha_nacimiento}
-            onChange={onChange}
+            onChange={handleChange}
           />
         </div>
 
@@ -56,7 +65,12 @@ function FormularioEstudiante({
           <button type="submit" className="btn btn-primary">
             {isEditing ? "Actualizar" : "Agregar"}
           </button>
-          <button type="button" onClick={onCancel} className="btn btn-danger">
+
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="btn btn-danger"
+          >
             Cancelar
           </button>
         </div>
@@ -65,4 +79,4 @@ function FormularioEstudiante({
   );
 }
 
-export default FormularioEstudiante;
+export default FormEstudiante;
